@@ -14,6 +14,15 @@ import { RACE_ID, SERVER_ID } from "./constants";
 
 const BASE = "https://aion2.plaync.com";
 
+/**
+ * ⚠ 이 호출은 반드시 한국 IP 에서 나가야 한다.
+ *
+ * plaync 는 해외 IP 의 요청을 429 로 막는다. Vercel 서버리스 함수의 기본
+ * 실행 리전은 iad1(미국)이라 그대로 배포하면 모든 검색·조회가 429 로 죽는다.
+ * 루트의 vercel.json 이 regions 를 ["icn1"] (서울) 로 고정하는 이유다.
+ * 그 파일을 지우거나 리전을 바꾸면 캐릭터 검색이 통째로 깨진다.
+ */
+
 const HEADERS: Record<string, string> = {
   "User-Agent":
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
