@@ -95,3 +95,17 @@ from (values
   ('D', null, 3), ('E', null, 4), ('F', null, 5)
 ) as v(code, name, ord)
 where not exists (select 1 from public.parties);
+
+-- ------------------------------------------------------------
+-- 권한: service_role 에 테이블 접근 권한 부여
+-- 최근 생성된 Supabase 프로젝트는 public 스키마 기본 권한이 막혀 있어서
+-- 이 구문 없이는 서버에서 "permission denied for table members" 가 난다.
+-- ------------------------------------------------------------
+grant usage on schema public to service_role;
+grant all privileges on all tables    in schema public to service_role;
+grant all privileges on all sequences in schema public to service_role;
+grant all privileges on all functions in schema public to service_role;
+
+alter default privileges in schema public grant all on tables    to service_role;
+alter default privileges in schema public grant all on sequences to service_role;
+alter default privileges in schema public grant all on functions to service_role;
