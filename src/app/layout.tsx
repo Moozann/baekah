@@ -6,9 +6,32 @@ import { SERVER_NAME, TARGET_LEGION } from "@/lib/constants";
 import { isLocalDb } from "@/lib/db";
 import "./globals.css";
 
+/** 링크를 공유했을 때 카카오톡·디스코드 등에서 보이는 제목. */
+const SITE_TITLE = `아이온2 ${SERVER_NAME} ${TARGET_LEGION} 공대 매니저`;
+const SITE_DESCRIPTION = `${SERVER_NAME} 서버 ${TARGET_LEGION} 레기온 공격대 편성과 가능시간을 한곳에서 관리합니다.`;
+
+/** og:url 등 절대경로의 기준. 배포 환경에서는 Vercel 이 넣어주는 값을 쓴다. */
+const SITE_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : "https://baekah.vercel.app";
+
 export const metadata: Metadata = {
-  title: `${TARGET_LEGION}`,
-  description: `아이온2 ${SERVER_NAME} 서버 ${TARGET_LEGION} 레기온 공격대 편성 매니저`,
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+    siteName: SITE_TITLE,
+    locale: "ko_KR",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
